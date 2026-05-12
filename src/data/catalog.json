@@ -1,0 +1,65 @@
+{
+  "categories": [
+    {
+      "id": "fiestas",
+      "name": "Artículos para Fiestas",
+      "icon": "balloon",
+      "description": "Globos, decoración, banners, piñatas y todo para celebrar a lo grande.",
+      "color": "#EC4899"
+    },
+    {
+      "id": "ropa",
+      "name": "Ropa y Accesorios",
+      "icon": "shirt",
+      "description": "Moda para toda la familia. Encuentra tu estilo perfecto.",
+      "color": "#8B5CF6"
+    },
+    {
+      "id": "belleza",
+      "name": "Belleza",
+      "icon": "sparkles",
+      "description": "Productos de belleza, skincare y cuidado personal.",
+      "color": "#F59E0B"
+    },
+    {
+      "id": "regalos",
+      "name": "Regalos",
+      "icon": "gift",
+      "description": "Ideas originales para sorprender en cualquier ocasión.",
+      "color": "#10B981"
+    },
+    {
+      "id": "paquetes",
+      "name": "Fiestas Personalizadas",
+      "icon": "party",
+      "description": "Paquetes completos para tu evento. ¡Nosotros nos encargamos de todo!",
+      "color": "#3B82F6"
+    }
+  ],
+  "products": [
+    { "name": "Arreglo de Globos Premium", "category": "fiestas", "price": "$350", "image": "/images/balloon-arrangement.png" },
+    { "name": "Vestido Casual Trendy", "category": "ropa", "price": "$450", "image": "/images/trendy-dress.png" },
+    { "name": "Kit de Skincare Coreano", "category": "belleza", "price": "$280", "image": "/images/skincare-set.png" },
+    { "name": "Gift Box Personalizado", "category": "regalos", "price": "$500", "image": "/images/gift-box.png" },
+    { "name": "Paquete Fiesta Completo", "category": "paquetes", "price": "$1,200", "image": "/images/party-package.png" },
+    { "name": "Accesorios Boho Set", "category": "ropa", "price": "$180", "image": "/images/boho-accessories.png" }
+  ],
+  "business": {
+    "name": "Showroom Party",
+    "tagline": "Tu colectivo favorito en Tecate",
+    "address": "Pdte. Abelardo L. Rodríguez 136-150, Zona Centro, 21400 Tecate, B.C.",
+    "reference": "Detrás de la central de autobuses",
+    "phone": "665 521 2142",
+    "whatsapp": "526655212142",
+    "email": "",
+    "schedule": {
+      "weekdays": "Lunes a Viernes: 10:00 AM - 6:00 PM",
+      "saturday": "Sábado: 10:00 AM - 4:00 PM",
+      "sunday": "Domingo: Cerrado"
+    },
+    "social": {
+      "instagram": "https://www.instagram.com/showroompartytecate/",
+      "facebook": "https://www.facebook.com/showroom.partyy"
+    }
+  }
+}

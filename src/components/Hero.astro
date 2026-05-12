@@ -1,0 +1,101 @@
+---
+---
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="confetti-container" id="confetti-container"></div>
+    <div class="bg-gradient-1" style="top:-200px;left:-200px;"></div>
+    <div class="bg-gradient-2" style="bottom:-200px;right:-200px;"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-badge animate-on-scroll">
+      <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6-6 6 6"/><path d="M6 15l6 6 6-6"/><circle cx="12" cy="12" r="3"/></svg>
+      Colectivo de emprendedores en Tecate
+    </div>
+    <h1 class="hero-title animate-on-scroll animate-delay-1">
+      <span class="hero-showroom">Showroom</span>
+      <span class="hero-party">PARTY</span>
+    </h1>
+    <p class="hero-subtitle animate-on-scroll animate-delay-2">
+      Ropa, accesorios, artículos para fiestas, belleza y mucho más. 
+      <strong>¡Todo lo que necesitas en un solo lugar!</strong>
+    </p>
+    <div class="hero-actions animate-on-scroll animate-delay-3">
+      <a href="https://wa.me/526655212142?text=Hola%20Showroom%20Party!" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg" id="hero-wa-btn">
+        <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escríbenos por WhatsApp
+      </a>
+      <a href="#categorias" class="btn btn-outline btn-lg" id="hero-catalog-btn">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20"/><path d="M10 3v18"/></svg>
+        Ver Categorías
+      </a>
+    </div>
+    <div class="hero-stats animate-on-scroll animate-delay-4">
+      <div class="stat-item">
+        <span class="stat-number">5K+</span>
+        <span class="stat-label">Seguidores</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">100+</span>
+        <span class="stat-label">Productos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <span class="stat-label">Tecate, B.C.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8rem 0 4rem}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-content{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--space-lg)}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.25rem;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);border-radius:var(--radius-full);font-size:.9rem;font-weight:500;color:var(--primary-light);letter-spacing:.02em}
+.badge-icon{width:18px;height:18px;flex-shrink:0}
+.hero-title{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1}
+.hero-showroom{font-family:var(--font-heading);font-size:clamp(3.5rem,10vw,8rem);font-weight:700;color:var(--white);letter-spacing:.02em;text-shadow:0 0 60px rgba(139,92,246,.3)}
+.hero-party{font-family:var(--font-heading);font-size:clamp(2rem,6vw,5rem);font-weight:700;letter-spacing:.4em;background:linear-gradient(90deg,#EC4899,#F59E0B,#10B981,#3B82F6,#8B5CF6,#EC4899);background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradient-shift 4s ease infinite}
+.hero-subtitle{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--gray-300);max-width:550px;line-height:1.7}
+.hero-subtitle strong{color:var(--white)}
+.hero-actions{display:flex;gap:var(--space-md);flex-wrap:wrap;justify-content:center;margin-top:var(--space-md)}
+.btn-icon{width:20px;height:20px;flex-shrink:0}
+.hero-stats{display:flex;align-items:center;gap:var(--space-xl);margin-top:var(--space-xl);padding:var(--space-lg) var(--space-2xl);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);backdrop-filter:blur(8px)}
+.stat-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.stat-number{font-family:var(--font-heading);font-size:1.5rem;font-weight:700;color:var(--white);display:flex;align-items:center}
+.stat-icon{width:28px;height:28px;stroke:var(--accent)}
+.stat-label{font-size:.85rem;color:var(--gray-400)}
+.stat-divider{width:1px;height:40px;background:rgba(255,255,255,.1)}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);animation:float 6s ease-in-out infinite}
+.orb-1{width:300px;height:300px;background:rgba(139,92,246,.2);top:10%;left:5%;animation-delay:0s}
+.orb-2{width:250px;height:250px;background:rgba(236,72,153,.15);top:60%;right:5%;animation-delay:2s}
+.orb-3{width:200px;height:200px;background:rgba(245,158,11,.12);bottom:10%;left:40%;animation-delay:4s}
+.confetti-container{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+
+@media(max-width:768px){
+  .hero{padding:7rem 0 3rem}
+  .hero-actions{flex-direction:column;align-items:center}
+  .hero-stats{flex-direction:column;gap:var(--space-md);padding:var(--space-md) var(--space-lg)}
+  .stat-divider{width:60px;height:1px}
+}
+</style>
+
+<script>
+// Confetti particles
+const container = document.getElementById('confetti-container');
+if (container) {
+  const colors = ['#EC4899','#F59E0B','#10B981','#3B82F6','#8B5CF6','#EF4444'];
+  for (let i = 0; i < 20; i++) {
+    const c = document.createElement('div');
+    const size = Math.random() * 8 + 4;
+    c.style.cssText = `position:absolute;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};left:${Math.random()*100}%;top:-20px;opacity:.6;animation:confetti-fall ${Math.random()*5+8}s linear infinite;animation-delay:${Math.random()*8}s`;
+    container.appendChild(c);
+  }
+}
+</script>
