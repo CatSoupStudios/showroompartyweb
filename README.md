@@ -1,43 +1,45 @@
-# Astro Starter Kit: Minimal
+# Showroom Party — Sitio Web
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Landing page de **Showroom Party**, colectivo de emprendedores locales en Tecate, B.C. Construida con [Astro](https://astro.build) como sitio 100% estático.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura
 
 ```text
 /
 ├── public/
+│   ├── images/          # Imágenes de productos (WebP optimizado) + og-image
+│   └── robots.txt
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/      # Secciones de la página (Header, Hero, Gallery, etc.)
+│   │   └── icons/       # Íconos SVG reutilizables (WhatsApp, Instagram, Facebook)
+│   ├── data/
+│   │   └── catalog.json # Datos del negocio: productos, categorías, contacto, horarios
+│   ├── layouts/
+│   │   └── Layout.astro # <head> con SEO, JSON-LD, botón flotante de WhatsApp
+│   ├── pages/
+│   │   └── index.astro
+│   ├── styles/
+│   │   └── global.css   # Design system (variables CSS, botones, cards, animaciones)
+│   └── utils/
+│       └── whatsapp.ts  # Helper para generar enlaces wa.me
+└── astro.config.mjs     # ⚠️ Actualiza `site` con el dominio real antes de publicar
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Edición de contenido
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Todo el contenido del negocio (teléfono, dirección, horarios, redes sociales, productos y precios) vive en `src/data/catalog.json`. Cambiarlo ahí actualiza todo el sitio — no hay que tocar componentes.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Comandos
 
-## 🧞 Commands
+| Comando           | Acción                                        |
+| :---------------- | :-------------------------------------------- |
+| `npm install`     | Instala dependencias                          |
+| `npm run dev`     | Servidor de desarrollo en `localhost:4321`    |
+| `npm run build`   | Genera el sitio estático en `./dist/`         |
+| `npm run preview` | Previsualiza el build antes de publicar       |
 
-All commands are run from the root of the project, from a terminal:
+## Antes de publicar
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+1. Cambia `site` en `astro.config.mjs` por el dominio real (afecta canonical, og:image y sitemap).
+2. Actualiza la URL del sitemap en `public/robots.txt`.
+3. Si el hosting lo permite (Netlify/Vercel/Cloudflare), agrega cabeceras de seguridad (CSP, `X-Content-Type-Options: nosniff`).

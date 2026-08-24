@@ -37,12 +37,12 @@
     }
   ],
   "products": [
-    { "name": "Arreglo de Globos Premium", "category": "fiestas", "price": "$350", "image": "/images/balloon-arrangement.png" },
-    { "name": "Vestido Casual Trendy", "category": "ropa", "price": "$450", "image": "/images/trendy-dress.png" },
-    { "name": "Kit de Skincare Coreano", "category": "belleza", "price": "$280", "image": "/images/skincare-set.png" },
-    { "name": "Gift Box Personalizado", "category": "regalos", "price": "$500", "image": "/images/gift-box.png" },
-    { "name": "Paquete Fiesta Completo", "category": "paquetes", "price": "$1,200", "image": "/images/party-package.png" },
-    { "name": "Accesorios Boho Set", "category": "ropa", "price": "$180", "image": "/images/boho-accessories.png" }
+    { "name": "Arreglo de Globos Premium", "category": "fiestas", "price": "$350", "image": "/images/balloon-arrangement.webp" },
+    { "name": "Vestido Casual Trendy", "category": "ropa", "price": "$450", "image": "/images/trendy-dress.webp" },
+    { "name": "Kit de Skincare Coreano", "category": "belleza", "price": "$280", "image": "/images/skincare-set.webp" },
+    { "name": "Gift Box Personalizado", "category": "regalos", "price": "$500", "image": "/images/gift-box.webp" },
+    { "name": "Paquete Fiesta Completo", "category": "paquetes", "price": "$1,200", "image": "/images/party-package.webp" },
+    { "name": "Accesorios Boho Set", "category": "ropa", "price": "$180", "image": "/images/boho-accessories.webp" }
   ],
   "business": {
     "name": "Showroom Party",

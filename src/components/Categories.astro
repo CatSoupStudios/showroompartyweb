@@ -2,6 +2,7 @@
 import catalog from '../data/catalog.json';
 const { categories } = catalog;
 
+// Se inyecta con set:html — mantener este mapa hardcodeado; nunca llenarlo con datos externos o editables por el usuario (riesgo XSS).
 const iconMap: Record<string, string> = {
   balloon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><path d="M12 2c-1.5 3-1.5 6 0 9"/><path d="M12 2c1.5 3 1.5 6 0 9"/><line x1="12" y1="15" x2="12" y2="22"/></svg>',
   shirt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/></svg>',
@@ -14,21 +15,21 @@ const iconMap: Record<string, string> = {
 <section class="section" id="categorias">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title animate-on-scroll">
-        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="url(#catGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="catGrad"><stop offset="0%" stop-color="var(--primary-light)"/><stop offset="100%" stop-color="var(--secondary)"/></linearGradient></defs><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20"/><path d="M10 3v18"/></svg>
-        Nuestras Categorías
-      </h2>
-      <p class="section-subtitle animate-on-scroll animate-delay-1">
-        Encuentra todo lo que necesitas en un solo lugar. ¡Somos un colectivo de emprendedores con todo para ti!
+      <p class="kicker animate-on-scroll">01 · Categorías</p>
+      <h2 class="section-title animate-on-scroll animate-delay-1">Un colectivo, <em>cinco mundos</em></h2>
+      <p class="section-subtitle animate-on-scroll animate-delay-2">
+        Cada emprendedor aporta su especialidad. El resultado: variedad real, seleccionada con criterio.
       </p>
     </div>
     <div class="categories-grid">
       {categories.map((cat, i) => (
-        <div class={`category-card glass-card animate-on-scroll animate-delay-${i+1}`} style={`--cat-color: ${cat.color}`}>
-          <div class="cat-icon" set:html={iconMap[cat.icon] || iconMap['sparkles']}></div>
+        <div class={`category-card card animate-on-scroll animate-delay-${(i % 5) + 1}`}>
+          <div class="cat-top">
+            <div class="cat-icon" set:html={iconMap[cat.icon] || iconMap['sparkles']}></div>
+            <span class="cat-num">{String(i + 1).padStart(2, '0')}</span>
+          </div>
           <h3 class="cat-name">{cat.name}</h3>
           <p class="cat-desc">{cat.description}</p>
-          <div class="cat-glow"></div>
         </div>
       ))}
     </div>
@@ -36,15 +37,15 @@ const iconMap: Record<string, string> = {
 </section>
 
 <style>
-.section-icon{width:36px;height:36px;display:inline-block;vertical-align:middle;margin-right:.5rem}
-.categories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-lg)}
-.category-card{padding:var(--space-xl);text-align:center;position:relative;overflow:hidden;cursor:default}
-.category-card:hover{border-color:var(--cat-color);box-shadow:0 0 35px color-mix(in srgb,var(--cat-color) 30%,transparent)}
-.cat-icon{width:56px;height:56px;margin:0 auto var(--space-md);display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--cat-color) 12%,transparent);border-radius:var(--radius-md);padding:12px;transition:transform var(--transition-bounce)}
-.cat-icon svg{width:100%;height:100%;stroke:var(--cat-color)}
-.category-card:hover .cat-icon{transform:scale(1.15) rotate(-3deg)}
-.cat-name{font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:var(--space-sm)}
-.cat-desc{font-size:.9rem;color:var(--gray-400);line-height:1.5}
-.cat-glow{position:absolute;bottom:-50%;left:50%;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:var(--cat-color);opacity:0;filter:blur(60px);transition:opacity var(--transition-base);pointer-events:none}
-.category-card:hover .cat-glow{opacity:.1}
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--space-md)}
+.category-card{padding:var(--space-xl) var(--space-lg);display:flex;flex-direction:column;gap:var(--space-sm)}
+.category-card:hover{border-color:var(--accent)}
+.cat-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:var(--space-md)}
+.cat-icon{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);border-radius:var(--radius-md);padding:11px;transition:background var(--transition-base)}
+.cat-icon :global(svg){width:100%;height:100%;stroke:var(--accent)}
+.category-card:hover .cat-icon{background:var(--accent)}
+.category-card:hover .cat-icon :global(svg){stroke:#fff}
+.cat-num{font-family:var(--font-display);font-size:.85rem;font-weight:500;color:var(--faint)}
+.cat-name{font-size:1.1rem;font-weight:600}
+.cat-desc{font-size:.875rem;color:var(--muted);line-height:1.55}
 </style>

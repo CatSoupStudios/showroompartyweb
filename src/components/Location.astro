@@ -1,22 +1,20 @@
 ---
 import catalog from '../data/catalog.json';
 const { business } = catalog;
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${business.name}, ${business.address}`)}&output=embed`;
 ---
 
-<section class="section" id="ubicacion">
+<section class="section section-alt" id="ubicacion">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title animate-on-scroll">
-        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="url(#locGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="locGrad"><stop offset="0%" stop-color="var(--primary-light)"/><stop offset="100%" stop-color="var(--secondary)"/></linearGradient></defs><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Encuéntranos
-      </h2>
-      <p class="section-subtitle animate-on-scroll animate-delay-1">¡Ven a visitarnos! Estamos en el corazón de Tecate</p>
+      <p class="kicker animate-on-scroll">04 · Ubicación</p>
+      <h2 class="section-title animate-on-scroll animate-delay-1">Visítanos en el <em>centro de Tecate</em></h2>
     </div>
     <div class="location-layout">
       <div class="location-map animate-on-scroll">
         <div class="map-wrapper">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3366.7!2d-116.6266!3d32.5724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d8925e0e9f7a43%3A0x1234567890!2sTecate%2C%20B.C.%2C%20Mexico!5e0!3m2!1ses!2smx!4v1"
+            src={mapSrc}
             width="100%"
             height="100%"
             style="border:0;"
@@ -28,38 +26,20 @@ const { business } = catalog;
         </div>
       </div>
       <div class="location-info">
-        <div class="info-card glass-card animate-on-scroll animate-delay-1">
-          <span class="info-icon-wrap" style="--info-color:#EC4899">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </span>
-          <div>
-            <strong>Dirección</strong>
-            <p>{business.address}</p>
-            <p class="info-ref">
-              <svg class="ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              {business.reference}
-            </p>
-          </div>
+        <div class="info-block animate-on-scroll animate-delay-1">
+          <h3 class="info-label">Dirección</h3>
+          <p>{business.address}</p>
+          <p class="info-ref">{business.reference}</p>
         </div>
-        <div class="info-card glass-card animate-on-scroll animate-delay-2">
-          <span class="info-icon-wrap" style="--info-color:#3B82F6">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </span>
-          <div>
-            <strong>Horarios</strong>
-            <p>{business.schedule.weekdays}</p>
-            <p>{business.schedule.saturday}</p>
-            <p style="color:var(--secondary)">{business.schedule.sunday}</p>
-          </div>
+        <div class="info-block animate-on-scroll animate-delay-2">
+          <h3 class="info-label">Horario</h3>
+          <p>{business.schedule.weekdays}</p>
+          <p>{business.schedule.saturday}</p>
+          <p class="info-closed">{business.schedule.sunday}</p>
         </div>
-        <div class="info-card glass-card animate-on-scroll animate-delay-3">
-          <span class="info-icon-wrap" style="--info-color:#25D366">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-          </span>
-          <div>
-            <strong>Teléfono / WhatsApp</strong>
-            <p>{business.phone}</p>
-          </div>
+        <div class="info-block animate-on-scroll animate-delay-3">
+          <h3 class="info-label">Teléfono / WhatsApp</h3>
+          <p>{business.phone}</p>
         </div>
       </div>
     </div>
@@ -67,21 +47,19 @@ const { business } = catalog;
 </section>
 
 <style>
-.section-icon{width:36px;height:36px;display:inline-block;vertical-align:middle;margin-right:.5rem}
-.location-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--space-xl);align-items:start}
-.location-map{border-radius:var(--radius-lg);overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
-.map-wrapper{position:relative;width:100%;padding-bottom:75%;overflow:hidden;border-radius:var(--radius-lg)}
-.map-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%}
-.location-info{display:flex;flex-direction:column;gap:var(--space-md)}
-.info-card{padding:var(--space-lg);display:flex;gap:var(--space-md);align-items:flex-start}
-.info-icon-wrap{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--info-color) 12%,transparent);border-radius:var(--radius-sm);padding:10px}
-.info-icon-wrap svg{width:100%;height:100%;stroke:var(--info-color)}
-.info-card strong{color:var(--white);display:block;margin-bottom:var(--space-xs);font-family:var(--font-heading);font-size:1.05rem}
-.info-card p{color:var(--gray-300);font-size:.95rem;margin:0;line-height:1.6}
-.info-ref{display:flex;align-items:center;gap:.35rem;margin-top:var(--space-xs)!important;color:var(--accent)!important;font-size:.875rem!important}
-.ref-icon{width:14px;height:14px;flex-shrink:0;stroke:var(--accent)}
-@media(max-width:768px){
-  .location-layout{grid-template-columns:1fr}
-  .map-wrapper{padding-bottom:65%}
+.location-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--space-3xl);align-items:start}
+.location-map{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-md);background:var(--card)}
+.map-wrapper{position:relative;width:100%;padding-bottom:72%;overflow:hidden}
+.map-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;filter:saturate(.85)}
+.location-info{display:flex;flex-direction:column}
+.info-block{padding:var(--space-lg) 0;border-top:1px solid var(--line)}
+.info-block:last-child{border-bottom:1px solid var(--line)}
+.info-label{font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--space-sm)}
+.info-block p{color:var(--ink-soft);font-size:.98rem;line-height:1.7}
+.info-ref{color:var(--muted)!important;font-size:.875rem!important;margin-top:2px}
+.info-closed{color:var(--muted)!important}
+@media(max-width:860px){
+  .location-layout{grid-template-columns:1fr;gap:var(--space-2xl)}
+  .map-wrapper{padding-bottom:62%}
 }
 </style>
